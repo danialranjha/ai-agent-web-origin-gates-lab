@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/agegr/pi-web",
+  "commit": "953695b11ab5c0b2d9a63eaf6378156ba10b3879",
+  "scope": "Whole request-security module and its constant-only dependency; Node erases types.",
+  "files": [
+    {
+      "path": "upstream/request-security.ts",
+      "upstream_path": "lib/request-security.ts",
+      "git_blob": "8ca5167e304e178189ba98fc8f5700658473512d",
+      "original_sha256": "154c21632b1be61ddcfe8dd65a9ed71c70886b471d7dcb6bd953907f0665bd80",
+      "local_sha256": "cf0b4fed7bb8811813606b7619cdc0ec9c4075d5d795a9c3fbbcb18e9dc55c92",
+      "adaptation": "Add .ts to the single local import for Node resolution; all function bodies unchanged."
+    },
+    {
+      "path": "upstream/LICENSE",
+      "upstream_path": "LICENSE",
+      "git_blob": "99fe3367e544d21705e50572fbcd729a7f0aec0f",
+      "original_sha256": "19cee3b1b8fd9b42f9515366bc1a7dfaaf22fcb006234ebb85ff2f6f8c52eb2b",
+      "local_sha256": "19cee3b1b8fd9b42f9515366bc1a7dfaaf22fcb006234ebb85ff2f6f8c52eb2b",
+      "adaptation": "none"
+    },
+    {
+      "path": "upstream/html-preview-sandbox.ts",
+      "upstream_path": "lib/html-preview-sandbox.ts",
+      "git_blob": "63099076e0b1a422fd05c6615724a08e09cc95a1",
+      "original_sha256": "ae377565b125fa757edc71e74057fb8b6fc497a83d742ea236dd25af709a7e77",
+      "local_sha256": "ae377565b125fa757edc71e74057fb8b6fc497a83d742ea236dd25af709a7e77",
+      "adaptation": "none"
+    }
+  ]
+}

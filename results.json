@@ -1,0 +1,373 @@
+{
+  "scope": "Offline source-helper returns from synthetic Request objects. No browser, server, network, authentication, AI model or route action.",
+  "sourceCommit": "953695b11ab5c0b2d9a63eaf6378156ba10b3879",
+  "comparison": {
+    "hostOnly": "Actual host helper used as diagnostic ablation; not product default API behavior.",
+    "hostAndBrowserOrigin": "Actual combined API helper, including its documented navigation exceptions."
+  },
+  "fixtureCount": 16,
+  "pairedReturnCount": 32,
+  "diagnosticOriginReturnCount": 16,
+  "counts": {
+    "hostOnlyTrue": 14,
+    "combinedTrue": 7,
+    "differingPairs": 7
+  },
+  "rows": [
+    {
+      "id": "same-origin-post",
+      "input": {
+        "method": "POST",
+        "url": "http://localhost:30141/api/fixture",
+        "headers": {
+          "host": "localhost:30141",
+          "origin": "http://localhost:30141",
+          "sec-fetch-site": "same-origin"
+        },
+        "configuredHostnames": []
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true,
+        "originHelperAlone": true
+      }
+    },
+    {
+      "id": "cross-origin-post",
+      "input": {
+        "method": "POST",
+        "url": "http://localhost:30141/api/fixture",
+        "headers": {
+          "host": "localhost:30141",
+          "origin": "https://outside.invalid",
+          "sec-fetch-site": "cross-site"
+        },
+        "configuredHostnames": []
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false,
+        "originHelperAlone": false
+      }
+    },
+    {
+      "id": "same-site-post",
+      "input": {
+        "method": "POST",
+        "url": "http://localhost:30141/api/fixture",
+        "headers": {
+          "host": "localhost:30141",
+          "origin": "http://localhost:30142",
+          "sec-fetch-site": "same-site"
+        },
+        "configuredHostnames": []
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false,
+        "originHelperAlone": false
+      }
+    },
+    {
+      "id": "origin-port-mismatch",
+      "input": {
+        "method": "POST",
+        "url": "http://localhost:30141/api/fixture",
+        "headers": {
+          "host": "localhost:30141",
+          "origin": "http://localhost:30142"
+        },
+        "configuredHostnames": []
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false,
+        "originHelperAlone": false
+      }
+    },
+    {
+      "id": "no-browser-metadata",
+      "input": {
+        "method": "POST",
+        "url": "http://localhost:30141/api/fixture",
+        "headers": {
+          "host": "localhost:30141"
+        },
+        "configuredHostnames": []
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true,
+        "originHelperAlone": true
+      }
+    },
+    {
+      "id": "missing-host",
+      "input": {
+        "method": "POST",
+        "url": "http://localhost:30141/api/fixture",
+        "headers": {},
+        "configuredHostnames": []
+      },
+      "expected": {
+        "hostOnly": false,
+        "hostAndBrowserOrigin": false
+      },
+      "observed": {
+        "hostOnly": false,
+        "hostAndBrowserOrigin": false,
+        "originHelperAlone": true
+      }
+    },
+    {
+      "id": "unconfigured-name",
+      "input": {
+        "method": "POST",
+        "url": "http://ui.invalid/api/fixture",
+        "headers": {
+          "host": "ui.invalid",
+          "origin": "http://ui.invalid",
+          "sec-fetch-site": "same-origin"
+        },
+        "configuredHostnames": []
+      },
+      "expected": {
+        "hostOnly": false,
+        "hostAndBrowserOrigin": false
+      },
+      "observed": {
+        "hostOnly": false,
+        "hostAndBrowserOrigin": false,
+        "originHelperAlone": true
+      }
+    },
+    {
+      "id": "configured-name",
+      "input": {
+        "method": "POST",
+        "url": "http://ui.invalid/api/fixture",
+        "headers": {
+          "host": "ui.invalid",
+          "origin": "http://ui.invalid",
+          "sec-fetch-site": "same-origin"
+        },
+        "configuredHostnames": [
+          "ui.invalid"
+        ]
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true,
+        "originHelperAlone": true
+      }
+    },
+    {
+      "id": "configured-name-cross-origin",
+      "input": {
+        "method": "POST",
+        "url": "http://ui.invalid/api/fixture",
+        "headers": {
+          "host": "ui.invalid",
+          "origin": "https://outside.invalid",
+          "sec-fetch-site": "cross-site"
+        },
+        "configuredHostnames": [
+          "ui.invalid"
+        ]
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false,
+        "originHelperAlone": false
+      }
+    },
+    {
+      "id": "ip-literal-is-not-client-allowlist",
+      "input": {
+        "method": "POST",
+        "url": "http://192.0.2.10/api/fixture",
+        "headers": {
+          "host": "192.0.2.10"
+        },
+        "configuredHostnames": [
+          "ui.invalid"
+        ]
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true,
+        "originHelperAlone": true
+      }
+    },
+    {
+      "id": "opaque-origin",
+      "input": {
+        "method": "POST",
+        "url": "http://localhost:30141/api/fixture",
+        "headers": {
+          "host": "localhost:30141",
+          "origin": "null"
+        },
+        "configuredHostnames": []
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false,
+        "originHelperAlone": false
+      }
+    },
+    {
+      "id": "cross-site-generic-get",
+      "input": {
+        "method": "GET",
+        "url": "http://localhost:30141/api/fixture",
+        "headers": {
+          "host": "localhost:30141",
+          "sec-fetch-site": "cross-site"
+        },
+        "configuredHostnames": []
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false,
+        "originHelperAlone": false
+      }
+    },
+    {
+      "id": "clicked-export-get",
+      "input": {
+        "method": "GET",
+        "url": "http://localhost:30141/api/sessions/fixture/export",
+        "headers": {
+          "host": "localhost:30141",
+          "sec-fetch-dest": "document",
+          "sec-fetch-mode": "navigate",
+          "sec-fetch-site": "cross-site",
+          "sec-fetch-user": "?1"
+        },
+        "configuredHostnames": []
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true,
+        "originHelperAlone": false
+      }
+    },
+    {
+      "id": "export-post-counterfactual",
+      "input": {
+        "method": "POST",
+        "url": "http://localhost:30141/api/sessions/fixture/export",
+        "headers": {
+          "host": "localhost:30141",
+          "sec-fetch-dest": "document",
+          "sec-fetch-mode": "navigate",
+          "sec-fetch-site": "cross-site",
+          "sec-fetch-user": "?1"
+        },
+        "configuredHostnames": []
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": false,
+        "originHelperAlone": false
+      }
+    },
+    {
+      "id": "clicked-pdf-get",
+      "input": {
+        "method": "GET",
+        "url": "http://localhost:30141/api/files/fixture.pdf?type=read",
+        "headers": {
+          "host": "localhost:30141",
+          "sec-fetch-dest": "document",
+          "sec-fetch-mode": "navigate",
+          "sec-fetch-site": "cross-site",
+          "sec-fetch-user": "?1"
+        },
+        "configuredHostnames": []
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true,
+        "originHelperAlone": false
+      }
+    },
+    {
+      "id": "configured-case-normalization",
+      "input": {
+        "method": "POST",
+        "url": "http://ui.invalid/api/fixture",
+        "headers": {
+          "host": "UI.INVALID",
+          "origin": "http://ui.invalid",
+          "sec-fetch-site": "same-origin"
+        },
+        "configuredHostnames": [
+          "Ui.Invalid"
+        ]
+      },
+      "expected": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true
+      },
+      "observed": {
+        "hostOnly": true,
+        "hostAndBrowserOrigin": true,
+        "originHelperAlone": true
+      }
+    }
+  ]
+}
